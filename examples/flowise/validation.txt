@@ -1,0 +1,1 @@
+PASS: 3 nodes, 2 valid edges and instance references, fixed model and HTTPS base URL, explicit limits, prompt binding, no credential or action nodes. Static schema validation only; no Flowise runtime/import or inference call executed.
