@@ -1,5 +1,10 @@
 # EasyRoute support triage for self-hosted Flowise
 
+**EasyRoute — AI models at better prices.** [Open EasyRoute](https://easyroute.space/go/github_flowise)
+
+Standard PAYG example, no subscription (2026-12-28, USD per 1M tokens): DeepSeek V4.1 Flash — $0.158349 input / $0.633398 output. [Current pricing](https://easyroute.space/en/pricing).
+
+
 [Русская версия](README.ru.md)
 
 A three-node example: **Prompt Template + OpenAI Custom Model → LLM Chain**. It classifies a synthetic support message and suggests a next step for a human. It has no CRM, messaging, order lookup, or other action nodes. This is a community example, not an official Flowise provider integration or production-ready customer support system.
