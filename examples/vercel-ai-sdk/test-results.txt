@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> easyroute-vercel-ai-sdk-example@0.1.0 test
+> node --test test.ts
+
+✔ actual SDK text completion and usage (51.396324ms)
+✔ actual SDK streaming SSE and usage (24.941331ms)
+✔ reject changed model ID for text and stream (11.342139ms)
+✔ reject missing or inconsistent model metadata (20.92764ms)
+✔ reject incomplete output (15.742341ms)
+✔ no retries for a 500 response (5.681298ms)
+✔ does not follow redirects (4.014203ms)
+✔ fixture rejects arbitrary host or true secret (0.353712ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 407.150167
