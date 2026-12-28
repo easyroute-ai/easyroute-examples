@@ -4,11 +4,15 @@
 
 [Русская версия](README.ru.md)
 
+**EasyRoute — AI models at better prices**
+
 Working Python and TypeScript starter clients for [EasyRoute](https://easyroute.space/go/github), an OpenAI-compatible AI API gateway. The examples use the official OpenAI SDKs with EasyRoute's endpoint, a local API key and the published model ID `deepseek-v4.1-flash`.
 
 - Base URL: `https://api.easyroute.space/v1`
 - API: Chat Completions
 - [API documentation](https://easyroute.space/en/docs) · [SDK setup](https://easyroute.space/en/docs/sdk) · [Models](https://easyroute.space/en/models) · [Pricing](https://easyroute.space/en/pricing)
+
+**Standard pay-as-you-go pricing example (28 December 2026 UTC):** DeepSeek V4.1 Flash, $0.158349 per million input tokens and $0.633398 per million output tokens. No plan, no subscription included; [check current rates](https://easyroute.space/en/pricing) before making requests.
 
 ## Try a starter
 
@@ -64,6 +68,24 @@ See the [IDE setup guide](IDE.md) ([Russian](IDE.ru.md)) for configuring EasyRou
 ## Flowise community example
 
 [Classify synthetic support requests with self-hosted Flowise](examples/flowise/README.md) ([Russian](examples/flowise/README.ru.md)); [chatflow JSON](examples/flowise/EasyRoute-support-triage.Chatflow.json), [static validator](examples/flowise/validate.py), and [validation report](examples/flowise/validation.txt). Three nodes, no action nodes or embedded credentials. Static graph checks pass; Flowise runtime import and live inference were not tested. The upstream project [announced its wind-down](https://github.com/FlowiseAI/Flowise/discussions/6727) on August 13, 2026 and no longer accepts new PRs. Use only a maintained, patched self-hosted deployment. This is an independent community example, not an official integration.
+
+## Additional frameworks
+
+| Framework | Test status |
+| --- | --- |
+| [LangChain / LangGraph](examples/langchain/README.md) | 10 local SDK/graph tests passed; no live inference |
+| [LlamaIndex](examples/llamaindex/README.md) | Local embedding and RAG mock tests passed; no live retrieval quality claim |
+| [Vercel AI SDK](examples/vercel-ai-sdk/README.md) | 8 local SDK tests passed, including SSE; no live inference |
+| [OpenAI Agents SDK](examples/openai-agents/README.md) | 6 local real-SDK mock tests passed; no live inference |
+
+## Additional repositories
+
+| Project | Status |
+| --- | --- |
+| [Dify provider plugin](https://github.com/easyroute-ai/easyroute-dify) | Public source; local tests passed; Marketplace not submitted |
+| [Botpress integration](https://github.com/easyroute-ai/easyroute-botpress) | Public source preview; build/SDK/mock tests; not deployed or listed on Hub |
+| [Make integration](https://github.com/easyroute-ai/easyroute-make) | Public source preview; 10 local tests; no Marketplace acceptance claimed |
+| [n8n community node](https://github.com/easyroute-ai/n8n-nodes-easyroute) | Public source; lint/build and 4 runtime mocks; not published to npm |
 
 ## Resources
 

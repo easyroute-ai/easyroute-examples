@@ -4,11 +4,15 @@
 
 [English](README.md)
 
+**EasyRoute — сервис выгодных ИИ-моделей**
+
 Рабочие примеры на Python и TypeScript для [EasyRoute](https://easyroute.space/go/github), OpenAI-совместимого API-шлюза моделей ИИ. Используются официальные SDK OpenAI, адрес EasyRoute и опубликованный ID модели `deepseek-v4.1-flash`.
 
 - Base URL: `https://api.easyroute.space/v1`
 - API: Chat Completions
 - [Документация API](https://easyroute.space/docs) · [Подключение SDK](https://easyroute.space/en/docs/sdk) · [Модели](https://easyroute.space/models) · [Тарифы](https://easyroute.space/pricing)
+
+**Пример стандартной оплаты по потреблению (28 декабря 2026, UTC):** DeepSeek V4.1 Flash — $0,158349 за миллион входных и $0,633398 за миллион выходных токенов. Тариф «Без плана», без учёта подписки; [проверьте текущие цены](https://easyroute.space/en/pricing) перед запросами.
 
 ## Первый запрос
 
@@ -64,6 +68,24 @@ python test_offline.py
 ## Пример для Flowise от сообщества
 
 [Классификация синтетических обращений поддержки в self-hosted Flowise](examples/flowise/README.ru.md) ([English](examples/flowise/README.md)); [JSON графа](examples/flowise/EasyRoute-support-triage.Chatflow.json), [статические проверки](examples/flowise/validate.py), [отчёт](examples/flowise/validation.txt). Три узла, без автоматических действий и ключей в файле. Структура графа проверена; импорт в запущенный Flowise и реальные API-запросы не проверялись. Проект Flowise [объявил о прекращении активной поддержки](https://github.com/FlowiseAI/Flowise/discussions/6727) 13 августа 2026 года и перестал принимать новые PR. Используйте только поддерживаемый self-hosted-экземпляр с обновлениями безопасности. Это независимый пример, не официальный коннектор.
+
+## Дополнительные фреймворки
+
+| Фреймворк | Проверка |
+| --- | --- |
+| [LangChain / LangGraph](examples/langchain/README.ru.md) | 10 локальных тестов SDK и графа; без реальных запросов |
+| [LlamaIndex](examples/llamaindex/README.ru.md) | Локальные mock-тесты эмбеддингов и RAG; без оценки реального качества поиска |
+| [Vercel AI SDK](examples/vercel-ai-sdk/README.ru.md) | 8 локальных тестов SDK, включая SSE; без реальных запросов |
+| [OpenAI Agents SDK](examples/openai-agents/README.ru.md) | 6 локальных mock-тестов реального SDK; без генерации на API |
+
+## Другие репозитории
+
+| Проект | Статус |
+| --- | --- |
+| [Плагин Dify](https://github.com/easyroute-ai/easyroute-dify) | Исходники открыты; локальные тесты прошли; заявка в Marketplace не отправлена |
+| [Интеграция Botpress](https://github.com/easyroute-ai/easyroute-botpress) | Открытые исходники preview, сборка и SDK/mock-тесты; нет развёртывания или публикации в Hub |
+| [Интеграция Make](https://github.com/easyroute-ai/easyroute-make) | Открытые исходники preview, 10 локальных тестов; без заявления о публикации в Marketplace |
+| [Community node n8n](https://github.com/easyroute-ai/n8n-nodes-easyroute) | Открытые исходники; lint/build и 4 runtime mock-теста; в npm не опубликован |
 
 ## Ссылки
 
