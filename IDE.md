@@ -1,8 +1,13 @@
 # Use EasyRoute in Continue and Cline
 
+**EasyRoute — AI models at better prices.** [Pricing](https://easyroute.space/en/pricing)
+
+Standard PAYG example, no subscription (2026-12-28, USD per 1M tokens): DeepSeek V4.1 Flash — $0.158349 input / $0.633398 output. [Current pricing](https://easyroute.space/en/pricing).
+
+
 [Русская версия](IDE.ru.md)
 
-Independent, key-free examples for the OpenAI-compatible [EasyRoute](https://easyroute.space/go/github) API gateway. Neither IDE needs a dedicated provider implementation for basic chat access. These are community examples, not official partnerships or upstream listings.
+Independent, key-free examples for the OpenAI-compatible [EasyRoute](https://easyroute.space/go/github_ide) API gateway. Neither IDE needs a dedicated provider implementation for basic chat access. These are community examples, not official partnerships or upstream listings.
 
 | Setting | Value |
 | --- | --- |
@@ -11,7 +16,7 @@ Independent, key-free examples for the OpenAI-compatible [EasyRoute](https://eas
 | Model IDs | `deepseek-v4.1-flash`, `claude-sonnet-5-6` |
 | Authentication | Your own EasyRoute API key |
 
-A live request uses paid API balance. Get a separate key via [EasyRoute](https://easyroute.space/go/github) or its [Telegram application](https://t.me/easyroute24Bot?start=a_github); use the **No plan** view on [pricing](https://easyroute.space/en/pricing) for ordinary API use. Restrict allowed models on your key. Check responding-model metadata in your request logs: the gateway documents fallback routing. A requested model ID alone does not establish model provenance. Start with synthetic code or a short plain-chat prompt, not private repositories; do not enable automatic writes/commands.
+A live request uses paid API balance. Get a separate key via [EasyRoute](https://easyroute.space/go/github_ide) or its [Telegram application](https://t.me/easyroute24Bot?start=a_github_ide); use the **No plan** view on [pricing](https://easyroute.space/en/pricing) for ordinary API use. Restrict allowed models on your key. Check responding-model metadata in your request logs: the gateway documents fallback routing. A requested model ID alone does not establish model provenance. Start with synthetic code or a short plain-chat prompt, not private repositories; do not enable automatic writes/commands.
 
 ## Continue (VS Code / JetBrains)
 
