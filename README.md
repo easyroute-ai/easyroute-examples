@@ -53,6 +53,10 @@ python test_offline.py
 
 The test creates a localhost mock with a dummy key, runs both real starter entrypoints, checks the request schema and response handling, and tests refusal of fallback-model mismatches, throttling, non-mock keys at localhost and live requests without explicit opt-in. It never calls EasyRoute or sends real credentials. A successful mock is not a live availability or model-quality guarantee.
 
+## n8n automation example
+
+[Draft a support reply for human review](N8N.md) using built-in n8n nodes. Download the [workflow JSON](easyroute-support-draft.n8n.json). Verified with self-hosted n8n 2.50.20: CLI import/export and two localhost mock runs (matching and mismatched responding model). No live inference; manual review only.
+
 ## Resources
 
 - [EasyRoute](https://easyroute.space/go/github) / [Telegram application](https://t.me/easyroute24Bot?start=a_github)

@@ -1,0 +1,186 @@
+{
+  "name": "EasyRoute: draft a support reply for human review",
+  "nodes": [
+    {
+      "id": "394143db-df4b-5091-809a-59f3862d602e",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "bfb1611d-d489-5499-b35a-383cd1295219",
+      "name": "Synthetic ticket",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "55697b6d-cd0f-5fdc-a275-341e77b9a395",
+              "name": "ticket_id",
+              "value": "DEMO-001",
+              "type": "string"
+            },
+            {
+              "id": "f2569c6c-8c43-5ce0-a912-2741eee1961c",
+              "name": "subject",
+              "value": "Where can I find your API documentation?",
+              "type": "string"
+            },
+            {
+              "id": "16d6cf78-3e1e-5d04-959b-d3958c45c266",
+              "name": "body",
+              "value": "I am building an automation and need the endpoint and authentication instructions.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a33b5637-8ccc-55d6-b98a-1e04c12695dc",
+      "name": "Draft with EasyRoute",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.easyroute.space/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: \"deepseek-v4.1-flash\", messages: [{ role: \"system\", content: \"You draft a concise support reply for a fictional AI API gateway request. Do not promise refunds or make up policies. Do not perform any action. Direct technical questions to the public docs https://easyroute.space/en/docs. Return plain text only, for human review.\" }, { role: \"user\", content: $json.subject + \"\\n\" + $json.body }], max_completion_tokens: 200 }) }}",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "6f13eb56-d980-55ae-b64b-4b73f23d1ebc",
+      "name": "Review draft",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "55697b6d-cd0f-5fdc-a275-341e77b9a395",
+              "name": "ticket_id",
+              "value": "={{ $(\"Synthetic ticket\").item.json.ticket_id }}",
+              "type": "string"
+            },
+            {
+              "id": "d02f4b9c-fbb4-5463-8fcd-ce18702a57ef",
+              "name": "review_status",
+              "value": "={{ $json.model === \"deepseek-v4.1-flash\" && !!$json.choices?.[0]?.message?.content ? \"draft_ready_for_review\" : \"manual_review_required\" }}",
+              "type": "string"
+            },
+            {
+              "id": "ed712a09-88be-5abe-85c8-7b228fbad5a8",
+              "name": "response_model",
+              "value": "={{ $json.model ?? \"unknown\" }}",
+              "type": "string"
+            },
+            {
+              "id": "3dc0df13-789c-5ddd-b7f3-e2464fa52053",
+              "name": "draft",
+              "value": "={{ $json.model === \"deepseek-v4.1-flash\" ? ($json.choices?.[0]?.message?.content ?? \"\") : \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "4c6bc4a4-6460-5c4d-9ef1-2c286c8d8296",
+              "name": "input_tokens",
+              "value": "={{ $json.usage?.prompt_tokens ?? null }}",
+              "type": "number"
+            },
+            {
+              "id": "7ae6ea43-90a3-5935-b24a-fb2f360e8ddc",
+              "name": "output_tokens",
+              "value": "={{ $json.usage?.completion_tokens ?? null }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ab1b6fb2-0809-5bca-8f76-edeeee5023e8",
+      "name": "Read before executing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        350,
+        -280
+      ],
+      "parameters": {
+        "content": "## Synthetic support draft\nConfigure a dedicated n8n **Header Auth** credential (Authorization / Bearer <your key>) before running. No credentials travel with this workflow. A live run uses paid API balance.\nAlways review the draft. The workflow does not send any message.",
+        "height": 240,
+        "width": 440
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Synthetic ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic ticket": {
+      "main": [
+        [
+          {
+            "node": "Draft with EasyRoute",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft with EasyRoute": {
+      "main": [
+        [
+          {
+            "node": "Review draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
