@@ -1,0 +1,64 @@
+<p align="center"><img src="logo.png" alt="Логотип EasyRoute" width="96"></p>
+
+# Примеры EasyRoute API
+
+[English](README.md)
+
+Рабочие примеры на Python и TypeScript для [EasyRoute](https://easyroute.space/go/github), OpenAI-совместимого API-шлюза моделей ИИ. Используются официальные SDK OpenAI, адрес EasyRoute и опубликованный ID модели `deepseek-v4.1-flash`.
+
+- Base URL: `https://api.easyroute.space/v1`
+- API: Chat Completions
+- [Документация API](https://easyroute.space/docs) · [Подключение SDK](https://easyroute.space/en/docs/sdk) · [Модели](https://easyroute.space/models) · [Тарифы](https://easyroute.space/pricing)
+
+## Первый запрос
+
+Потребуется Python 3.12+ или Node.js 22+ с npm. Клонируйте репозиторий и выполняйте команды из его корня.
+
+**Реальные API-запросы оплачиваются с баланса.** Для обычного API/SDK выберите вариант «Без плана» на странице тарифов. Создайте отдельный ключ в [EasyRoute](https://easyroute.space/go/github) или в [приложении Telegram](https://t.me/easyroute24Bot?start=a_github). При проверке конкретной модели ограничьте разрешённые модели ключа. Храните ключ локально в менеджере секретов или переменной окружения, не добавляйте его в Git.
+
+В Bash или zsh введите ключ без его отображения:
+
+```sh
+read -rs EASYROUTE_API_KEY
+export EASYROUTE_API_KEY
+export EASYROUTE_ALLOW_LIVE=YES
+```
+
+### Python
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python chat.py
+```
+
+### TypeScript
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Оба клиента отправляют короткий синтетический запрос с ограничением 128 токенов на ответ и без автоматических повторов. Клиенты выводят текст и количество токенов по данным API, если оно доступно. При сбоях маршрутизация может выбрать другую модель; примеры прекращают работу, если ID в ответе отличается от запрошенного. Такая проверка не доказывает происхождение модели. Подробнее: [маршрутизация и выбор модели](https://easyroute.space/en/docs/models).
+
+## Проверка без ключа и платных запросов
+
+Установите зависимости (виртуальное окружение Python и `npm ci`/`build` для TypeScript), **не запускайте реальные запросы**, затем выполните:
+
+```sh
+python test_offline.py
+```
+
+Тест поднимает локальный mock-сервер с тестовым ключом, запускает оба настоящих клиента, проверяет запросы и обработку ответов. Проверяются несовпадение модели, ответ HTTP 429, запрет передачи настоящего ключа на локальный сервер, защита от случайного платного запроса и незнакомых адресов. Реальные ключи и запросы к EasyRoute не используются. Локальный mock не подтверждает доступность моделей или их качество.
+
+## Ссылки
+
+- [EasyRoute](https://easyroute.space/go/github) / [приложение Telegram](https://t.me/easyroute24Bot?start=a_github)
+- [SDK OpenAI для Python](https://github.com/openai/openai-python)
+- [SDK OpenAI для Node.js/TypeScript](https://github.com/openai/openai-node)
+
+## Лицензия
+
+Оригинальный код примеров распространяется по [лицензии MIT](LICENSE). Сторонние зависимости сохраняют собственные лицензии. Логотип и фирменный знак EasyRoute не входят в лицензию MIT.

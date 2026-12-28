@@ -1,0 +1,13 @@
+{
+  "name": "easyroute-typescript-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/chat.js"
+  },
+  "dependencies": { "openai": "7.82.1" },
+  "devDependencies": { "typescript": "7.1.2", "@types/node": "22" }
+}
