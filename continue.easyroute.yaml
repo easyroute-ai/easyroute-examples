@@ -1,0 +1,24 @@
+name: EasyRoute example
+version: 1.0.0
+schema: v1
+models:
+  - name: EasyRoute DeepSeek V4.1 Flash
+    provider: openai
+    model: deepseek-v4.1-flash
+    apiBase: https://api.easyroute.space/v1
+    apiKey: ${{ secrets.EASYROUTE_API_KEY }}
+    roles:
+      - chat
+    defaultCompletionOptions:
+      maxTokens: 2048
+      contextLength: 65536
+  - name: EasyRoute Claude Sonnet 5.6
+    provider: openai
+    model: claude-sonnet-5-6
+    apiBase: https://api.easyroute.space/v1
+    apiKey: ${{ secrets.EASYROUTE_API_KEY }}
+    roles:
+      - chat
+    defaultCompletionOptions:
+      maxTokens: 2048
+      contextLength: 65536

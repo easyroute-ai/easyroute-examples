@@ -57,6 +57,14 @@ The test creates a localhost mock with a dummy key, runs both real starter entry
 
 [Draft a support reply for human review](N8N.md) using built-in n8n nodes. Download the [workflow JSON](easyroute-support-draft.n8n.json). Verified with self-hosted n8n 2.50.20: CLI import/export and two localhost mock runs (matching and mismatched responding model). No live inference; manual review only.
 
+## IDE and command-line setup
+
+See the [IDE setup guide](IDE.md) ([Russian](IDE.ru.md)) for configuring EasyRoute in compatible development tools. The guide is a configuration reference, not a claim of official partnerships.
+
+## Flowise community example
+
+[Classify synthetic support requests with self-hosted Flowise](examples/flowise/README.md) ([Russian](examples/flowise/README.ru.md)); [chatflow JSON](examples/flowise/EasyRoute-support-triage.Chatflow.json), [static validator](examples/flowise/validate.py), and [validation report](examples/flowise/validation.txt). Three nodes, no action nodes or embedded credentials. Static graph checks pass; Flowise runtime import and live inference were not tested. The upstream project [announced its wind-down](https://github.com/FlowiseAI/Flowise/discussions/6727) on August 13, 2026 and no longer accepts new PRs. Use only a maintained, patched self-hosted deployment. This is an independent community example, not an official integration.
+
 ## Resources
 
 - [EasyRoute](https://easyroute.space/go/github) / [Telegram application](https://t.me/easyroute24Bot?start=a_github)

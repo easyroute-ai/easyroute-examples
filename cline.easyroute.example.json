@@ -1,0 +1,7 @@
+{
+  "provider": "OpenAI Compatible",
+  "baseUrl": "https://api.easyroute.space/v1",
+  "modelIds": ["deepseek-v4.1-flash", "claude-sonnet-5-6"],
+  "apiKeySource": "Enter your own EasyRoute key in Cline's provider settings; no key is stored here.",
+  "notes": "A settings reference, not a Cline import file. Start in read-only Plan mode; live inference is metered."
+}

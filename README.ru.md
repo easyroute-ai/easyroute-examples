@@ -57,6 +57,14 @@ python test_offline.py
 
 [Черновик ответа поддержки для проверки человеком](N8N.md) на встроенных узлах n8n. [Скачать JSON сценария](easyroute-support-draft.n8n.json). Проверено на self-hosted n8n 2.50.20: импорт и экспорт через CLI, два запуска на локальном mock-сервере (совпадение и несовпадение модели ответа). Без платных запросов; только ручная проверка.
 
+## Подключение IDE и инструментов командной строки
+
+См. [инструкцию по настройке IDE](IDE.ru.md) ([English](IDE.md)) для подключения EasyRoute к совместимым инструментам разработки. Это руководство по конфигурации, а не заявление об официальном партнёрстве.
+
+## Пример для Flowise от сообщества
+
+[Классификация синтетических обращений поддержки в self-hosted Flowise](examples/flowise/README.ru.md) ([English](examples/flowise/README.md)); [JSON графа](examples/flowise/EasyRoute-support-triage.Chatflow.json), [статические проверки](examples/flowise/validate.py), [отчёт](examples/flowise/validation.txt). Три узла, без автоматических действий и ключей в файле. Структура графа проверена; импорт в запущенный Flowise и реальные API-запросы не проверялись. Проект Flowise [объявил о прекращении активной поддержки](https://github.com/FlowiseAI/Flowise/discussions/6727) 13 августа 2026 года и перестал принимать новые PR. Используйте только поддерживаемый self-hosted-экземпляр с обновлениями безопасности. Это независимый пример, не официальный коннектор.
+
 ## Ссылки
 
 - [EasyRoute](https://easyroute.space/go/github) / [приложение Telegram](https://t.me/easyroute24Bot?start=a_github)
