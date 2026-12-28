@@ -1,0 +1,4 @@
+pydantic-ai-slim[openai]==2.85.0
+pydantic==2.14.4
+openai==3.76.1
+httpx==0.29.0
