@@ -1,0 +1,11 @@
+test_fallback_reported_model_rejected (test_offline.AgentTests.test_fallback_reported_model_rejected) ... ok
+test_invalid_category_rejected (test_offline.AgentTests.test_invalid_category_rejected) ... ok
+test_live_opt_in_required (test_offline.AgentTests.test_live_opt_in_required) ... ok
+test_rate_limit_not_retried (test_offline.AgentTests.test_rate_limit_not_retried) ... ok
+test_redirect_not_followed (test_offline.AgentTests.test_redirect_not_followed) ... ok
+test_structured_success (test_offline.AgentTests.test_structured_success) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.256s
+
+OK
