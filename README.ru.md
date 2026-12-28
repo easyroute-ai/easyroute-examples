@@ -77,6 +77,8 @@ python test_offline.py
 | [LlamaIndex](examples/llamaindex/README.ru.md) | Локальные mock-тесты эмбеддингов и RAG; без оценки реального качества поиска |
 | [Vercel AI SDK](examples/vercel-ai-sdk/README.ru.md) | 8 локальных тестов SDK, включая SSE; без реальных запросов |
 | [OpenAI Agents SDK](examples/openai-agents/README.ru.md) | 6 локальных mock-тестов реального SDK; без генерации на API |
+| [PydanticAI](examples/pydanticai/README.ru.md) | 8 локальных тестов SDK; структурированное извлечение, без реальных запросов |
+| [Haystack](examples/haystack/README.ru.md) | 8 локальных тестов SDK; сводка изменений, без реальных запросов |
 
 ## Другие репозитории
 

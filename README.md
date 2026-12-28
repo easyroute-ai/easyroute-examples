@@ -77,6 +77,8 @@ See the [IDE setup guide](IDE.md) ([Russian](IDE.ru.md)) for configuring EasyRou
 | [LlamaIndex](examples/llamaindex/README.md) | Local embedding and RAG mock tests passed; no live retrieval quality claim |
 | [Vercel AI SDK](examples/vercel-ai-sdk/README.md) | 8 local SDK tests passed, including SSE; no live inference |
 | [OpenAI Agents SDK](examples/openai-agents/README.md) | 6 local real-SDK mock tests passed; no live inference |
+| [PydanticAI](examples/pydanticai/README.md) | 8 local SDK tests; typed product extraction, no live inference |
+| [Haystack](examples/haystack/README.md) | 8 local SDK tests; release-note digest, no live inference |
 
 ## Additional repositories
 
