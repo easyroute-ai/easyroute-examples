@@ -45,7 +45,21 @@ npm run build
 npm start
 ```
 
-Both clients send a short synthetic greeting request with a 128-token completion cap and no automatic retries. They print the returned text and the API-reported token usage, if available. The API may route to another model after errors; the examples reject a mismatched response model ID. That check does not independently establish model provenance. See [routing and model selection](https://easyroute.space/en/docs/models).
+Both clients send a short synthetic greeting request with a 128-token completion cap and no automatic retries. They print the returned text and the API-reported token usage, if available. The Python starter additionally reports API-supplied cost (unknown when absent) on stderr before validation, with a 25-second EasyRoute routing timeout and a 30-second SDK timeout. It withholds text unless the requested model returns a nonblank completion with finish reason `stop`. The API may route to another model after errors; the examples reject a mismatched response model ID. That check does not independently establish model provenance. See [routing and model selection](https://easyroute.space/en/docs/models).
+
+### Optional approximate token-cost calculation (Python)
+
+The helper [estimate_cost.py](estimate_cost.py) estimates standard API costs only, not the reported charge or subscription pricing. Use current, verified No plan rates in USD per million tokens; normalize the API's counters before calling. The example numbers below are fictional rates and counters:
+
+```python
+from estimate_cost import estimate_usd
+usage = dict(prompt_tokens=100, cache_read_tokens=20, cache_write_tokens=10,
+             completion_tokens=40)
+rates = dict(input="1", cache_read="0.1", cache_write="1.5", output="2")
+print(estimate_usd(usage, rates))  # Decimal("0.000167") approximate USD
+```
+
+Cache-read and write tokens are disjoint subsets of prompt tokens; completion tokens already include reasoning. Missing counters or rates for consumed tokens mean unknown (`None`); invalid/overlapping counts are rejected. Use API-reported cost when present; absent cost never means zero.
 
 ## Test without credentials or inference charges
 
@@ -59,7 +73,7 @@ The test creates a localhost mock with a dummy key, runs both real starter entry
 
 ## n8n automation example
 
-[Draft a support reply for human review](N8N.md) using built-in n8n nodes. Download the [workflow JSON](easyroute-support-draft.n8n.json). Verified with self-hosted n8n 2.50.20: CLI import/export and two localhost mock runs (matching and mismatched responding model). No live inference; manual review only.
+[Draft a support reply for human review](N8N.md) using built-in n8n nodes. Download the [workflow JSON](easyroute-support-draft.n8n.json). Verified with self-hosted n8n 2.50.20: CLI import/export and nine localhost mock runs (valid, mismatch, incomplete/filtered/tool-call/missing finish, blank, API error and absent cost). No live inference; manual review only.
 
 ## IDE and command-line setup
 

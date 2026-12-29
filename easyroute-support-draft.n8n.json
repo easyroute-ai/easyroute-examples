@@ -63,7 +63,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: \"deepseek-v4.1-flash\", messages: [{ role: \"system\", content: \"You draft a concise support reply for a fictional AI API gateway request. Do not promise refunds or make up policies. Do not perform any action. Direct technical questions to the public docs https://easyroute.space/en/docs. Return plain text only, for human review.\" }, { role: \"user\", content: $json.subject + \"\\n\" + $json.body }], max_completion_tokens: 200 }) }}",
+        "jsonBody": "={{ JSON.stringify({ model: \"deepseek-v4.1-flash\", messages: [{ role: \"system\", content: \"You draft a concise support reply for a fictional AI API gateway request. Do not promise refunds or make up policies. Do not perform any action. Direct technical questions to the public docs https://easyroute.space/en/docs. Return plain text only, for human review.\" }, { role: \"user\", content: $json.subject + \"\\n\" + $json.body }], max_completion_tokens: 500, reasoning_effort: \"none\", easyroute: { timeout_ms: 25000 } }) }}",
         "options": {
           "timeout": 30000,
           "redirect": {
@@ -95,7 +95,13 @@
             {
               "id": "d02f4b9c-fbb4-5463-8fcd-ce18702a57ef",
               "name": "review_status",
-              "value": "={{ $json.model === \"deepseek-v4.1-flash\" && !!$json.choices?.[0]?.message?.content ? \"draft_ready_for_review\" : \"manual_review_required\" }}",
+              "value": "={{ !$json.error && $json.model === \"deepseek-v4.1-flash\" && $json.choices?.[0]?.finish_reason === \"stop\" && typeof $json.choices?.[0]?.message?.content === \"string\" && !!$json.choices?.[0]?.message?.content.trim() ? \"draft_ready_for_review\" : \"manual_review_required\" }}",
+              "type": "string"
+            },
+            {
+              "id": "7b5442f5-9192-57fe-8d2f-598389b0f188",
+              "name": "review_reason",
+              "value": "={{ $json.error ? \"api_error\" : $json.model !== \"deepseek-v4.1-flash\" ? \"unexpected_model\" : $json.choices?.[0]?.finish_reason !== \"stop\" ? \"finish_\" + ($json.choices?.[0]?.finish_reason ?? \"missing\") : typeof $json.choices?.[0]?.message?.content !== \"string\" || !$json.choices?.[0]?.message?.content.trim() ? \"empty_content\" : \"ok\" }}",
               "type": "string"
             },
             {
@@ -107,7 +113,7 @@
             {
               "id": "3dc0df13-789c-5ddd-b7f3-e2464fa52053",
               "name": "draft",
-              "value": "={{ $json.model === \"deepseek-v4.1-flash\" ? ($json.choices?.[0]?.message?.content ?? \"\") : \"\" }}",
+              "value": "={{ !$json.error && $json.model === \"deepseek-v4.1-flash\" && $json.choices?.[0]?.finish_reason === \"stop\" && typeof $json.choices?.[0]?.message?.content === \"string\" && !!$json.choices?.[0]?.message?.content.trim() ? $json.choices?.[0]?.message?.content.trim() : \"\" }}",
               "type": "string"
             },
             {
@@ -120,6 +126,12 @@
               "id": "7ae6ea43-90a3-5935-b24a-fb2f360e8ddc",
               "name": "output_tokens",
               "value": "={{ $json.usage?.completion_tokens ?? null }}",
+              "type": "number"
+            },
+            {
+              "id": "7ee9c583-d201-5669-bc44-0106211f2e5e",
+              "name": "cost_usd",
+              "value": "={{ $json.usage?.cost ?? null }}",
               "type": "number"
             }
           ]

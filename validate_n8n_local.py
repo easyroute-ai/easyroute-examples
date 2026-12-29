@@ -30,9 +30,20 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         response = {"id":"mock-001","object":"chat.completion","created":1,
-                    "model": MODEL if self.server.mode == "normal" else "other-model",
+                    "model": "other-model" if self.server.mode == "fallback" else MODEL,
                     "choices":[{"index":0,"message":{"role":"assistant","content":DRAFT},"finish_reason":"stop"}],
-                    "usage":{"prompt_tokens":50,"completion_tokens":15,"total_tokens":65}}
+                    "usage":{"prompt_tokens":50,"completion_tokens":15,"total_tokens":65,"cost":0.00002}}
+        mode = self.server.mode
+        if mode in ("length", "content_filter", "tool_calls"):
+            response["choices"][0]["finish_reason"] = mode
+        elif mode == "missing":
+            response["choices"][0].pop("finish_reason")
+        elif mode == "blank":
+            response["choices"][0]["message"]["content"] = "  "
+        elif mode == "error":
+            response["error"] = {"message":"Simulated API error"}
+        elif mode == "no_cost":
+            response["usage"].pop("cost")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
@@ -93,7 +104,7 @@ def main():
             http["credentials"] = {"httpHeaderAuth":{"id":MOCK_CREDENTIAL_ID,"name":"Isolated dummy Header Auth"}}
             (root/"mock-workflow.json").write_text(json.dumps([workflow]))
             run("import:workflow", f"--input={root/'mock-workflow.json'}")
-            for mode in ("normal", "fallback"):
+            for mode in ("normal", "fallback", "length", "content_filter", "tool_calls", "missing", "blank", "error", "no_cost"):
                 server.mode = mode
                 raw = run("execute", f"--id={MOCK_WORKFLOW_ID}", "--rawOutput")
                 # n8n emits an execution-result JSON object. Ignore console warnings before/after it.
@@ -111,17 +122,21 @@ def main():
                 result_data = data["data"]["resultData"]
                 assert not result_data.get("error"), result_data.get("error")
                 output = result_data["runData"]["Review draft"][0]["data"]["main"][0][0]["json"]
-                expected = {"ticket_id":"DEMO-001", "review_status":"draft_ready_for_review" if mode == "normal" else "manual_review_required",
-                            "response_model":MODEL if mode == "normal" else "other-model", "draft":DRAFT if mode == "normal" else "",
-                            "input_tokens":50, "output_tokens":15}
+                ready = mode in ("normal", "no_cost")
+                reasons = {"normal":"ok", "fallback":"unexpected_model", "length":"finish_length", "content_filter":"finish_content_filter",
+                           "tool_calls":"finish_tool_calls", "missing":"finish_missing", "blank":"empty_content", "error":"api_error", "no_cost":"ok"}
+                expected = {"ticket_id":"DEMO-001", "review_status":"draft_ready_for_review" if ready else "manual_review_required",
+                            "review_reason":reasons[mode], "response_model":"other-model" if mode == "fallback" else MODEL, "draft":DRAFT if ready else "",
+                            "input_tokens":50, "output_tokens":15, "cost_usd":None if mode == "no_cost" else 0.00002}
                 assert output == expected, output
                 path, auth, payload = server.calls[-1]
                 assert path == "/v1/chat/completions" and auth == "Bearer mock-only"
-                assert payload["model"] == MODEL and payload["max_completion_tokens"] == 200
+                assert payload["model"] == MODEL and payload["max_completion_tokens"] == 500
+                assert payload["reasoning_effort"] == "none" and payload["easyroute"] == {"timeout_ms":25000}
                 assert payload["messages"][1]["content"] == "Where can I find your API documentation?\nI am building an automation and need the endpoint and authentication instructions."
                 print(f"PASS {mode}: {output}", flush=True)
-            assert len(server.calls) == 2, server.calls
-            print("PASS: exact workflow import, credential-authenticated requests, both final outputs; 2 local mock calls, no inference.")
+            assert len(server.calls) == 9, server.calls
+            print("PASS: exact workflow import, credential-authenticated requests, all final outputs; 9 local mock calls, no inference.")
     finally:
         server.shutdown(); server.server_close(); thread.join()
 
