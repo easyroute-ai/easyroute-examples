@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: easyroute-example
+  ai:
+    openai:
+      base-url: https://api.easyroute.space/v1
+      api-key: ${EASYROUTE_API_KEY}
+      # Spring AI repeats failed requests three times by default, and a repeated timeout is paid again.
+      max-retries: 0
+      # EasyRoute stops waiting for the model after 25 seconds. The client waits a little longer:
+      # a request abandoned by the client is still completed by the model and charged in full.
+      timeout: 30s
+      custom-headers:
+        X-EasyRoute-Timeout: "25000"
+      chat:
+        model: deepseek-v4.1-flash
+        max-tokens: 512

@@ -1,0 +1,38 @@
+{
+    "name": "easyroute-ai/example-php",
+    "description": "Ask AI models from PHP through the OpenAI-compatible EasyRoute API",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "^8.9",
+        "openai-php/client": "^0.22"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "EasyRoute\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "EasyRoute\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse",
+        "test": "phpunit"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false
+        },
+        "platform": {
+            "php": "8.4.1"
+        },
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,36 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use EasyRoute\EasyRouteClient;
+use EasyRoute\EasyRouteException;
+
+require __DIR__.'/../vendor/autoload.php';
+
+/** @var list<string> $argv */
+$question = implode(' ', array_slice($argv, 1));
+$apiKey = (string) getenv('EASYROUTE_API_KEY');
+
+if ($question === '' || $apiKey === '') {
+    fwrite(STDERR, 'Usage: EASYROUTE_API_KEY=... php bin/ask "your question"'.PHP_EOL);
+    exit(2);
+}
+
+try {
+    $answer = EasyRouteClient::create($apiKey)->ask($question);
+} catch (EasyRouteException $e) {
+    fwrite(STDERR, $e->getMessage().PHP_EOL);
+    exit(1);
+}
+
+echo $answer->text, PHP_EOL;
+
+fprintf(
+    STDERR,
+    '%s: %d input + %d output tokens, %s'.PHP_EOL,
+    $answer->model,
+    $answer->inputTokens,
+    $answer->outputTokens,
+    $answer->costUsd === null ? 'cost not reported' : sprintf('$%.6f', $answer->costUsd),
+);
