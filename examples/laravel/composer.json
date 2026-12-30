@@ -1,0 +1,36 @@
+{
+    "name": "easyroute-ai/example-laravel",
+    "description": "Use AI models in Laravel through the OpenAI-compatible EasyRoute API",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "laravel/ai": "^1.7",
+        "laravel/framework": "^13.50"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.16",
+        "orchestra/testbench": "^11.5",
+        "phpunit/phpunit": "^13.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse",
+        "test": "phpunit"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.1"
+        },
+        "sort-packages": true
+    }
+}

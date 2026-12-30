@@ -83,6 +83,21 @@ print(estimate_usd(usage, rates))  # приблизительно 0.000167 USD
 
 [Классификация синтетических обращений поддержки в self-hosted Flowise](examples/flowise/README.ru.md) ([English](examples/flowise/README.md)); [JSON графа](examples/flowise/EasyRoute-support-triage.Chatflow.json), [статические проверки](examples/flowise/validate.py), [отчёт](examples/flowise/validation.txt). Три узла, без автоматических действий и ключей в файле. Структура графа проверена; импорт в запущенный Flowise и реальные API-запросы не проверялись. Проект Flowise [объявил о прекращении активной поддержки](https://github.com/FlowiseAI/Flowise/discussions/6727) 13 августа 2026 года и перестал принимать новые PR. Используйте только поддерживаемый self-hosted-экземпляр с обновлениями безопасности. Это независимый пример, не официальный коннектор.
 
+## Языки и веб-фреймворки
+
+| Язык | На чём сделано |
+| --- | --- |
+| [Go](examples/go/README.ru.md) | официальный SDK OpenAI |
+| [PHP](examples/php/README.ru.md) | openai-php/client |
+| [Laravel](examples/laravel/README.ru.md) | официальный Laravel AI SDK |
+| [Rust](examples/rust/README.ru.md) | HTTP-запросы через reqwest |
+| [Java](examples/java/README.ru.md) | официальный SDK OpenAI |
+| [Spring Boot](examples/spring-boot/README.ru.md) | Spring AI |
+| [C# / .NET](examples/dotnet/README.ru.md) | официальный SDK OpenAI |
+| [Ruby](examples/ruby/README.ru.md) | официальный SDK OpenAI |
+
+В каждом примере есть сроки ожидания, обработка ошибок и стоимость запроса. Тестам не нужен ключ, платных запросов они не делают: вместо живого API отвечает локальная замена.
+
 ## Дополнительные фреймворки
 
 | Фреймворк | Проверка |

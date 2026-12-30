@@ -83,6 +83,21 @@ See the [IDE setup guide](IDE.md) ([Russian](IDE.ru.md)) for configuring EasyRou
 
 [Classify synthetic support requests with self-hosted Flowise](examples/flowise/README.md) ([Russian](examples/flowise/README.ru.md)); [chatflow JSON](examples/flowise/EasyRoute-support-triage.Chatflow.json), [static validator](examples/flowise/validate.py), and [validation report](examples/flowise/validation.txt). Three nodes, no action nodes or embedded credentials. Static graph checks pass; Flowise runtime import and live inference were not tested. The upstream project [announced its wind-down](https://github.com/FlowiseAI/Flowise/discussions/6727) on August 13, 2026 and no longer accepts new PRs. Use only a maintained, patched self-hosted deployment. This is an independent community example, not an official integration.
 
+## Languages and web frameworks
+
+| Language | Built with |
+| --- | --- |
+| [Go](examples/go/README.md) | OpenAI Go SDK |
+| [PHP](examples/php/README.md) | openai-php/client |
+| [Laravel](examples/laravel/README.md) | official Laravel AI SDK |
+| [Rust](examples/rust/README.md) | plain HTTP with reqwest |
+| [Java](examples/java/README.md) | OpenAI Java SDK |
+| [Spring Boot](examples/spring-boot/README.md) | Spring AI |
+| [C# / .NET](examples/dotnet/README.md) | OpenAI .NET SDK |
+| [Ruby](examples/ruby/README.md) | OpenAI Ruby SDK |
+
+Each example shows timeouts, error handling and the cost of a request. The tests need no key and make no paid requests: they run against a local stand-in, not the live API.
+
 ## Additional frameworks
 
 | Framework | Test status |
